@@ -29,13 +29,20 @@ let missionsCompleted = new Set();
 let achievementsUnlocked = new Set();
 let runawayAttempts = 0;
 let missionsSweetRewardShown = false;
+let comfortMessageIndex = 0;
+let homeConfettiShown = false;
 
 const SONG_PATHS = [
   "music/song1.mp3",
   "music/song2.mp3",
   "music/song3.mp3",
   "music/song4.mp3",
-  "music/song5.mp3"
+  "music/song5.mp3",
+  "music/song6.mp3",
+  "music/song7.mp3",
+  "music/song8.mp3",
+  "music/song9.mp3",
+  "music/song10.mp3",
 ];
 
 const birthdayAudio = new Audio();
@@ -81,6 +88,49 @@ const pageReminders = {
     message: "You are loved more than this website can properly explain."
   }
 };
+
+const emergencyComfortMessages = [
+  {
+    title: "Emergency comfort activated.",
+    message: "Breathe muna.\nYou’re okay.\nYou’re loved.\nYou don’t have to reply or explain anything right now.\nJust exist for now."
+  },
+  {
+    title: "Soft reminder.",
+    message: "You don’t have to be okay agad.\nBad days do not make you hard to love.\nThey just mean you need gentleness too."
+  },
+  {
+    title: "Low battery mode detected.",
+    message: "Rest is allowed.\nBeing quiet is allowed.\nYou don’t have to force energy you don’t have.\nRecharge ka muna."
+  },
+  {
+    title: "Birthday girl reminder.",
+    message: "Today is still yours.\nEven if it becomes messy, slow, tiring, or not perfect, you are still worth celebrating."
+  },
+  {
+    title: "No explanation needed.",
+    message: "You can be cared for without giving a full report.\nYou can be loved even when you don’t know what to say."
+  },
+  {
+    title: "Tiny comfort delivery.",
+    message: "Imagine matcha, fries, cookies and cream, a safe movie, and zero pressure.\nThat is the vibe this button is trying to give you."
+  },
+  {
+    title: "Missing you notice.",
+    message: "Someone named Bread probably misses you right now.\nThis is not an emergency, but it is definitely true."
+  },
+  {
+    title: "System correction.",
+    message: "Negative thoughts detected.\nCorrection applied:\nYou matter.\nYou are loved.\nYou are not a burden."
+  },
+  {
+    title: "Gentle checkpoint.",
+    message: "Did you drink water?\nDid you eat something kahit small lang?\nNo pressure, just a tiny check from someone who cares."
+  },
+  {
+    title: "Comfort file opened.",
+    message: "You are doing better than you think.\nEven surviving quietly counts.\nEven trying a little counts.\nEven resting counts."
+  }
+];
 
 const achievementBadges = [
   {
@@ -373,6 +423,14 @@ function renderPage(pageName, showReminder = true) {
 
     if (showReminder && pageReminders[currentPage]) {
       showToast(pageReminders[currentPage].title, pageReminders[currentPage].message);
+    }
+
+    if (currentPage === "home" && !homeConfettiShown) {
+      homeConfettiShown = true;
+
+      setTimeout(() => {
+        launchBirthdayConfetti();
+      }, 450);
     }
   }
 
@@ -1519,12 +1577,47 @@ function closeModal() {
 }
 
 function emergencyComfort(event) {
-  showModal(
-    "Emergency comfort activated.",
-    "Breathe.\nYou’re okay.\nYou’re loved.\nYou don’t have to reply.\nYou don’t have to explain.\nJust exist for now."
-  );
+  const comfort = emergencyComfortMessages[
+    comfortMessageIndex % emergencyComfortMessages.length
+  ];
 
+  comfortMessageIndex++;
+
+  showModal(comfort.title, comfort.message);
   createFloatingText(event, "+1 comfort point");
+}
+
+function launchBirthdayConfetti() {
+  const burst = document.createElement("div");
+  const colors = ["#fff8df", "#f7ecd4", "#d8bd87", "#c29b58", "#b28755", "#8d3527"];
+
+  burst.className = "confetti-burst";
+
+  for (let index = 0; index < 90; index++) {
+    const piece = document.createElement("span");
+
+    piece.className = "confetti-piece";
+    piece.style.setProperty("--x", `${Math.random() * 100}vw`);
+    piece.style.setProperty("--drift", `${Math.random() * 260 - 130}px`);
+    piece.style.setProperty("--duration", `${2.4 + Math.random() * 1.8}s`);
+    piece.style.setProperty("--delay", `${Math.random() * 0.35}s`);
+    piece.style.setProperty("--rotation", `${Math.random() * 360}deg`);
+    piece.style.setProperty("--spin", `${720 + Math.random() * 720}deg`);
+    piece.style.setProperty("--scale", `${0.7 + Math.random() * 0.8}`);
+    piece.style.setProperty("--confetti-color", colors[Math.floor(Math.random() * colors.length)]);
+
+    if (index % 4 === 0) {
+      piece.classList.add("round-confetti");
+    }
+
+    burst.appendChild(piece);
+  }
+
+  document.body.appendChild(burst);
+
+  setTimeout(() => {
+    burst.remove();
+  }, 5200);
 }
 
 function createFloatingText(event, text) {

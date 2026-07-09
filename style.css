@@ -1620,6 +1620,49 @@ p {
   100% { opacity: 0; transform: translateY(-90px) scale(1.35); }
 }
 
+/* One-time homepage confetti */
+
+.confetti-burst {
+  position: fixed;
+  inset: 0;
+  z-index: 2200;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti-piece {
+  position: absolute;
+  left: var(--x);
+  top: -24px;
+  width: 10px;
+  height: 16px;
+  border-radius: 3px;
+  background: var(--confetti-color);
+  opacity: 0;
+  transform: rotate(var(--rotation)) scale(var(--scale));
+  animation: confettiFall var(--duration) ease-in forwards;
+  animation-delay: var(--delay);
+  box-shadow: 0 3px 8px rgba(54, 31, 18, 0.16);
+}
+
+.round-confetti {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, -18px, 0) rotate(var(--rotation)) scale(var(--scale));
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift), 110vh, 0) rotate(var(--spin)) scale(var(--scale));
+  }
+}
+
 /* Phone and tablet fixes */
 
 @media (max-width: 950px) {
