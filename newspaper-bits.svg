@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" fill="none">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff7df" />
+      <stop offset="100%" stop-color="#e6d0a0" />
+    </linearGradient>
+    <filter id="grain" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise" />
+      <feColorMatrix in="noise" type="saturate" values="0" />
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 0.16" />
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="960" height="720" fill="url(#paper)" opacity="0.08" />
+  <g opacity="0.3">
+    <rect x="38" y="46" width="286" height="176" rx="18" fill="#f7ecc9" stroke="#96723c" stroke-width="3" transform="rotate(-7 38 46)" />
+    <rect x="590" y="58" width="300" height="170" rx="16" fill="#f5e8c2" stroke="#96723c" stroke-width="3" transform="rotate(6 590 58)" />
+    <rect x="124" y="452" width="348" height="176" rx="18" fill="#f2e0b1" stroke="#96723c" stroke-width="3" transform="rotate(5 124 452)" />
+    <rect x="594" y="424" width="282" height="192" rx="18" fill="#f8eed0" stroke="#96723c" stroke-width="3" transform="rotate(-8 594 424)" />
+  </g>
+
+  <g opacity="0.22" stroke="#6a4f27" stroke-width="2">
+    <path d="M70 92h210" />
+    <path d="M70 112h160" />
+    <path d="M70 132h220" />
+    <path d="M70 152h180" />
+    <path d="M70 172h200" />
+    <path d="M70 192h140" />
+
+    <path d="M630 102h240" />
+    <path d="M630 124h180" />
+    <path d="M630 146h220" />
+    <path d="M630 168h160" />
+    <path d="M630 190h210" />
+
+    <path d="M150 500h250" />
+    <path d="M150 522h190" />
+    <path d="M150 544h230" />
+    <path d="M150 566h170" />
+    <path d="M150 588h220" />
+
+    <path d="M640 468h180" />
+    <path d="M640 490h220" />
+    <path d="M640 512h160" />
+    <path d="M640 534h200" />
+    <path d="M640 556h175" />
+  </g>
+
+  <g font-family="Times New Roman, Times, serif" fill="#6f5329" opacity="0.55">
+    <text x="74" y="76" font-size="38" font-weight="700">EXTRA</text>
+    <text x="652" y="88" font-size="34" font-weight="700">DAILY</text>
+    <text x="176" y="484" font-size="36" font-weight="700">NEWS</text>
+    <text x="650" y="452" font-size="30" font-weight="700">BULLETIN</text>
+    <text x="660" y="606" font-size="24" font-weight="700">BIRTHDAY EDITION</text>
+  </g>
+
+  <g opacity="0.2" fill="#6a4f27">
+    <circle cx="100" cy="250" r="8" />
+    <circle cx="820" cy="240" r="7" />
+    <circle cx="180" cy="664" r="8" />
+    <circle cx="760" cy="640" r="8" />
+  </g>
+
+  <rect width="960" height="720" filter="url(#grain)" opacity="0.8" />
+</svg>
